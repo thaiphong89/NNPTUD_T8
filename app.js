@@ -4,7 +4,7 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 let mongoose = require('mongoose')
-
+require('dotenv').config()
 
 var app = express();
 
@@ -25,7 +25,8 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 
 
-mongoose.connect('mongodb://localhost:27017/NNPTUD-C6');
+const dbUri = process.env.MONGO_URI || 'mongodb://localhost:27017/NNPTUD-C6';
+mongoose.connect(dbUri);
 mongoose.connection.on('connected', function () {
   console.log("connected");
 })
